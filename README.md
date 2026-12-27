@@ -6,15 +6,15 @@
 
 ### Windows binary, crash-dump, packet-capture and memory analysis toolkit
 
-**Version 2.0.1** · Python 3.10+ · **Windows 10/11** & Linux host · single-file CLI
+**Version 2.0.2** · Python 3.10+ · **Windows 10/11** & Linux host · single-file CLI
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux-0078D4?logo=windows&logoColor=white)](#-requirements)
-[![Tests](https://img.shields.io/badge/Tests-20%20passing-2ea44f)](#-testing)
-[![Version](https://img.shields.io/badge/Version-2.0.1-blue)](https://github.com/EclipseCanine/tool-belt/releases/tag/v2.0.1)
+[![Tests](https://img.shields.io/badge/Tests-21%20passing-2ea44f)](#-testing)
+[![Version](https://img.shields.io/badge/Version-2.0.2-blue)](https://github.com/EclipseCanine/tool-belt/releases/tag/v2.0.2)
 [![License](https://img.shields.io/badge/Use-Authorized%20Labs-informational)](#-safety--authorized-use)
 
-*Fast, self-contained host-side tooling for PE files, crash dumps, packet captures and structured memory logs.*
+*Fast, self-contained host-side tooling for PE files, crash dumps, packet captures, memory logs and heap observation tracking.*
 
 </div>
 
@@ -59,7 +59,7 @@ host against `frida-server`.
 | 🧠 **Memory lifecycle diagnostics** | Universal Memory Diagnostics (`memdiag`) parses JSONL or regex rules and tracks allocations, slots, frees, references, leaks, markers and exceptions |
 | 🧩 **LFH slot-state model** | Built-in fixed-slot allocator model (`lfh`) with validation, allocate/free, list and hex bitmaps, JSON export and self-test |
 | 🪟 **Windows debug utilities** | Guest-side ctypes debugger (`win_dbg.py`), kernel/crash-dump frontend (`kernel_dbg.py`) and Frida tracer wrapper (`frida_hook.py`) |
-| 🧪 **Quality** | 20 automated tests, built-in self-test and clean CLI exit codes |
+| 🧪 **Quality** | 21 automated tests, built-in self-test and clean CLI exit codes |
 
 ---
 
@@ -84,7 +84,7 @@ git clone <repository-url>
 cd tool-belt
 
 # Confirm installation
-python3 toolbelt.py --version        # Tool Belt 2.0.1
+python3 toolbelt.py --version        # Tool Belt 2.0.2
 python3 toolbelt.py selftest         # SELFTEST PASS
 python3 toolbelt.py list-tools       # full command catalog
 
@@ -213,6 +213,33 @@ Run `python3 toolbelt.py <command> --help` for detailed option help.
 
 ---
 
+## 🧾 HeapScope — Observation Tracker
+
+`heapscope.py` is an interactive SQLite-backed tracker for recording heap observations
+during experiments (snapshots, allocations, cleanup, crash events and notes). Runs are
+free-form names, not limited to a fixed list.
+
+```bash
+python3 heapscope.py                      # record a new observation
+python3 heapscope.py list --run "my test"
+python3 heapscope.py summary --run "my test"
+python3 heapscope.py export json --run "my test" --output out.json
+python3 heapscope.py export csv --output observations.csv
+```
+
+Options:
+
+| Option | Meaning |
+|---|---|
+| `--db PATH` | Database file (default: `heapscope.db` beside the script) |
+| `--run NAME` | Case-insensitive run filter for `list`, `summary`, `export` |
+| `--output FILE` | Export destination (default: `heapscope_export.<fmt>`) |
+
+Fields `subsegment`, `observed_slot` and `reference` are free-text; `free_slots` and
+`occupied_slots` are validated non-negative integers.
+
+---
+
 ## 🪟 Companion Tools
 
 ### `win_dbg.py` — Windows guest debugger
@@ -276,13 +303,13 @@ python3 h_analyser.py run.jsonl --json report.json --csv findings.csv
 
 ```bash
 python3 test_umd.py -v        # 8 UMD lifecycle/rule/self-tests
-python3 test_toolkit.py -v    # 12 toolkit command/regression tests
+python3 test_toolkit.py -v    # 13 toolkit command/regression tests
 python3 toolbelt.py selftest  # profile/hash/file verification
 python3 toolbelt.py lfh --test
 ```
 
 - `test_umd.py`: 8 passed
-- `test_toolkit.py`: 10 passed, 2 skipped (optional sample binaries absent)
+- `test_toolkit.py`: 11 passed, 2 skipped (optional sample binaries absent)
 - `selftest`: `SELFTEST PASS`
 - `lfh --test`: `LFH self-test: PASS`
 
@@ -300,6 +327,7 @@ Tests that need optional sample PE files skip cleanly when none are present.
 tool-belt/
 ├── toolbelt.py          # main toolkit (all subcommands)
 ├── h_analyser.py        # standalone UMD analyzer front-end
+├── heapscope.py         # SQLite heap observation tracker
 ├── win_dbg.py           # Windows guest debugger (ctypes)
 ├── kernel_dbg.py        # kernel / driver / crash-dump frontend
 ├── frida_hook.py        # Frida dynamic tracer wrapper
@@ -326,6 +354,6 @@ conclusions.
 
 <div align="center">
 
-**Tool Belt 2.0.1** · built for fast, repeatable Windows binary analysis
+**Tool Belt 2.0.2** · built for fast, repeatable Windows binary analysis
 
 </div>

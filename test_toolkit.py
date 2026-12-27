@@ -183,8 +183,39 @@ class ToolkitTests(unittest.TestCase):
         self.assertEqual(data["slot_count"], 8)
         self.assertEqual(data["bitmap_hex"], "0x00")
 
+
+    def test_heapscope_cli(self):
+        hs = HERE / "heapscope.py"
+        self.assertTrue(hs.is_file())
+        db = self.dir / "hs.db"
+        def run_hs(args, inp=None):
+            return subprocess.run([sys.executable, str(hs), "--db", str(db)] + args,
+                                  input=inp, capture_output=True, text=True)
+        # invalid event choices must be rejected
+        for bad in ("0", "-1", "7"):
+            r = run_hs(["record"], inp=f"My Run\n{bad}\n")
+            self.assertEqual(r.returncode, 0)
+            self.assertIn("Invalid event type", r.stdout)
+        # free-form run name, valid record
+        r = run_hs(["record"], inp="My Custom Run\n1\nseg-1\n2\n3\nslotA\nref\nnote\n")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Observation saved", r.stdout)
+        # list/summary filters work case-insensitively
+        r = run_hs(["list", "--run", "my custom run"])
+        self.assertIn("My Custom Run", r.stdout)
+        r = run_hs(["summary", "--run", "MY CUSTOM RUN"])
+        self.assertIn("Snapshot", r.stdout)
+        # exports
+        jout = self.dir / "hs.json"; cout = self.dir / "hs.csv"
+        r = run_hs(["export", "json", "--run", "my custom run", "--output", str(jout)])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(jout.read_text())[0]["run"], "My Custom Run")
+        r = run_hs(["export", "csv", "--output", str(cout)])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("id,timestamp,run,event_type", cout.read_text().splitlines()[0])
+
     def test_companion_files_compile_and_cli(self):
-        for f in ("win_dbg.py", "kernel_dbg.py", "frida_hook.py", "toolbelt.py"):
+        for f in ("win_dbg.py", "kernel_dbg.py", "frida_hook.py", "heapscope.py", "toolbelt.py"):
             r = subprocess.run([sys.executable, "-m", "py_compile", str(HERE / f)],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, f"{f}: {r.stderr}")
@@ -195,7 +226,7 @@ class ToolkitTests(unittest.TestCase):
         r = subprocess.run([sys.executable, str(HERE / "kernel_dbg.py"), "--version"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
-        self.assertIn("2.0.1", r.stdout)
+        self.assertIn("2.0.2", r.stdout)
 
 
 if __name__ == "__main__":

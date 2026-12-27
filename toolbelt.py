@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 
-toolbelt.py - Tool Belt v2.0.1 (Windows binary, capture and memory analysis)
+toolbelt.py - Tool Belt v2.0.2 (Windows binary, capture and memory analysis)
 
 Host-side toolkit for general Windows binary, crash-dump, packet-capture and
 memory-lifecycle analysis. Works with arbitrary PE targets, minidumps, packet
@@ -35,7 +35,7 @@ Profiles are in profiles.json next to this script.
 import argparse, json, os, re, struct, sys, csv, datetime
 from pathlib import Path
 
-TOOLKIT_VERSION = "2.0.1"
+TOOLKIT_VERSION = "2.0.2"
 TOOLKIT_NAME = "Tool Belt"
 
 HERE = Path(__file__).resolve().parent
