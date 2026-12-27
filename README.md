@@ -6,10 +6,10 @@
 
 ### Windows binary, crash-dump, packet-capture and memory analysis toolkit
 
-**Version 2.0.1** · Python 3.10+ · Linux / Windows host · single-file CLI
+**Version 2.0.1** · Python 3.10+ · **Windows 10/11** & Linux host · single-file CLI
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-0078D4?logo=windows&logoColor=white)](#-requirements)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux-0078D4?logo=windows&logoColor=white)](#-requirements)
 [![Tests](https://img.shields.io/badge/Tests-20%20passing-2ea44f)](#-testing)
 [![Version](https://img.shields.io/badge/Version-2.0.1-blue)](https://github.com/EclipseCanine/tool-belt/releases/tag/v2.0.1)
 [![License](https://img.shields.io/badge/Use-Authorized%20Labs-informational)](#-safety--authorized-use)
@@ -33,6 +33,13 @@ crash dumps, packet captures and memory-event logs. Core flows run on the Python
 standard library; optional packages add deeper PE, disassembly, minidump and Frida
 support. Every command is deterministic, script-friendly and documented in
 `toolbelt.py list-tools`.
+
+### ✅ Works on Windows
+
+Tool Belt **runs on Windows 10 and Windows 11** with Python 3.10+ (as well as Linux).
+The core toolkit has no platform-specific dependencies; `win_dbg.py` and
+`kernel_dbg.py` are Windows-native utilities and `frida_hook.py` can run on a Windows
+host against `frida-server`.
 
 ---
 
