@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.png" width="112" alt="Tool Belt icon">
+<img src="assets/icon.png?v=2.0.2" width="112" alt="Tool Belt icon">
 
 # 🧰 Tool Belt
 
@@ -18,14 +18,14 @@
 
 </div>
 
-![Tool Belt banner](assets/banner.png)
+![Tool Belt banner](assets/banner.png?v=2.0.2)
 
 ---
 
 ## 🗺️ Overview
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="Tool Belt architecture" width="100%">
+  <img src="assets/architecture.svg?v=2.0.2" alt="Tool Belt architecture" width="100%">
 </p>
 
 Tool Belt is a single-file Python command-line toolkit for triaging Windows binaries,
@@ -46,7 +46,7 @@ host against `frida-server`.
 ## 🧭 Common Workflows
 
 <p align="center">
-  <img src="assets/workflows.png" alt="Tool Belt workflows" width="100%">
+  <img src="assets/workflows.png?v=2.0.2" alt="Tool Belt workflows" width="100%">
 </p>
 
 ## ✨ Feature Highlights
@@ -199,7 +199,7 @@ Hex:    0x00001081
 ```
 
 <p align="center">
-  <img src="assets/lfh.png" alt="LFH slot-state model" width="100%">
+  <img src="assets/lfh.png?v=2.0.2" alt="LFH slot-state model" width="100%">
 </p>
 
 ### Utilities
@@ -318,7 +318,7 @@ Tests that need optional sample PE files skip cleanly when none are present.
 ---
 
 <p align="center">
-  <img src="assets/quality.png" alt="Tool Belt quality checks" width="100%">
+  <img src="assets/quality.png?v=2.0.2" alt="Tool Belt quality checks" width="100%">
 </p>
 
 ## 📁 Repository Layout
