@@ -1,150 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Tool Belt architecture diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Tool Belt architecture plate">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070b16"/>
-      <stop offset="55%" stop-color="#0b1224"/>
-      <stop offset="100%" stop-color="#130b24"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#111a31"/>
-      <stop offset="100%" stop-color="#0c1428"/>
-    </linearGradient>
-    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#15325a"/>
-      <stop offset="100%" stop-color="#25174a"/>
-    </linearGradient>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
     <style>
-      .title { font: 700 28px ui-sans-serif, system-ui, Segoe UI, Arial; fill: #f8fafc; letter-spacing: .5px; }
-      .sub { font: 400 13px ui-monospace, Menlo, Consolas, monospace; fill: #8fa3c4; }
-      .colhead { font: 700 13px ui-sans-serif, system-ui, Segoe UI, Arial; letter-spacing: 1.5px; }
-      .cardtitle { font: 700 15px ui-sans-serif, system-ui, Segoe UI, Arial; fill: #f1f5f9; }
-      .cardtitle2 { font: 700 14px ui-sans-serif, system-ui, Segoe UI, Arial; fill: #f1f5f9; }
-      .line { font: 400 11.5px ui-monospace, Menlo, Consolas, monospace; fill: #9fb3d1; }
-      .accentline { font: 600 11px ui-monospace, Menlo, Consolas, monospace; fill: #67e8f9; }
-      .mono { font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
+      .paper { fill: #f3efe3; }
+      .panel { fill: #eae4d3; stroke: #14181f; stroke-width: 2; }
+      .box { fill: #f3efe3; stroke: #14181f; stroke-width: 1; }
+      .box-core { fill: #f3efe3; stroke: #14181f; stroke-width: 2; }
+      .rule { stroke: #14181f; stroke-width: 1; }
+      .hair { stroke: #c9c0ac; stroke-width: 1; }
+      .rust { fill: #c84b1f; }
+      .mast { font: 700 12px "Liberation Mono", Menlo, Consolas, monospace; fill: #3e4652; letter-spacing: .5px; }
+      .title { font: 900 32px "Lato", "Segoe UI", Arial, sans-serif; fill: #14181f; }
+      .sub { font: 400 13px "Liberation Mono", Menlo, Consolas, monospace; fill: #3e4652; }
+      .colhead { font: 700 13px "Liberation Mono", Menlo, Consolas, monospace; letter-spacing: 1.5px; }
+      .boxtitle { font: 700 15px "Lato", "Segoe UI", Arial, sans-serif; fill: #14181f; }
+      .boxtitle-sm { font: 700 13px "Lato", "Segoe UI", Arial, sans-serif; fill: #14181f; }
+      .line { font: 400 11px "Liberation Mono", Menlo, Consolas, monospace; fill: #3e4652; }
+      .mono { font: 700 14px "Liberation Mono", Menlo, Consolas, monospace; fill: #14181f; }
+      .rustline { font: 700 11px "Liberation Mono", Menlo, Consolas, monospace; fill: #c84b1f; }
     </style>
   </defs>
 
-  <rect width="1200" height="700" rx="18" fill="url(#bg)"/>
-  <g opacity="0.15" stroke="#3b4d70" stroke-width="1">
-    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200 M0 640 H1200"/>
-    <path d="M80 0 V700 M160 0 V700 M240 0 V700 M320 0 V700 M400 0 V700 M480 0 V700 M560 0 V700 M640 0 V700 M720 0 V700 M800 0 V700 M880 0 V700 M960 0 V700 M1040 0 V700 M1120 0 V700"/>
+  <!-- paper -->
+  <rect width="1200" height="700" class="paper"/>
+  <g opacity="0.35" fill="#c9c0ac">
+    <pattern id="dots" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1"/>
+    </pattern>
+    <rect width="1200" height="700" fill="url(#dots)"/>
   </g>
 
-  <circle cx="42" cy="38" r="5" fill="#22d3ee" filter="url(#glow)"/>
-  <text x="60" y="45" class="title">Tool Belt</text>
-  <text x="180" y="44" class="sub">v2.0.2 · Windows binary, crash-dump and packet-capture analysis</text>
-  <rect x="1000" y="24" width="160" height="28" rx="14" fill="#0f1a30" stroke="#263a5c"/>
-  <text x="1080" y="42" text-anchor="middle" class="sub" fill="#67e8f9">LOCAL · AUTHORIZED LAB</text>
-
-  <text x="150" y="106" text-anchor="middle" class="colhead" fill="#93c5fd">INPUTS</text>
-  <text x="590" y="106" text-anchor="middle" class="colhead" fill="#67e8f9">CORE TOOLKIT</text>
-  <text x="1020" y="106" text-anchor="middle" class="colhead" fill="#c4b5fd">COMPANION TOOLS</text>
-
-  <!-- inputs -->
-  <rect x="40" y="126" width="220" height="82" rx="12" fill="url(#card)" stroke="#27406b"/>
-  <text x="150" y="151" text-anchor="middle" class="cardtitle">PE / DLL / SYS</text>
-  <text x="150" y="171" text-anchor="middle" class="line">headers · imports · RVAs</text>
-  <text x="150" y="188" text-anchor="middle" class="line">sections · functions</text>
-
-  <rect x="40" y="222" width="220" height="82" rx="12" fill="url(#card)" stroke="#27406b"/>
-  <text x="150" y="247" text-anchor="middle" class="cardtitle">Minidump / HDMP</text>
-  <text x="150" y="267" text-anchor="middle" class="line">exception · context</text>
-  <text x="150" y="284" text-anchor="middle" class="line">threads · .pdata unwind</text>
-
-  <rect x="40" y="318" width="220" height="82" rx="12" fill="url(#card)" stroke="#27406b"/>
-  <text x="150" y="343" text-anchor="middle" class="cardtitle">Packet Capture</text>
-  <text x="150" y="363" text-anchor="middle" class="line">classic pcap · pcapng*</text>
-  <text x="150" y="380" text-anchor="middle" class="line">Ethernet / raw / SLL</text>
-
-  <rect x="40" y="414" width="220" height="82" rx="12" fill="url(#card)" stroke="#27406b"/>
-  <text x="150" y="439" text-anchor="middle" class="cardtitle">Binary / Raw Files</text>
-  <text x="150" y="459" text-anchor="middle" class="line">strings · signatures · hashes</text>
-  <text x="150" y="476" text-anchor="middle" class="line">entropy · byte patterns</text>
-
-  <!-- core -->
-  <rect x="320" y="118" width="540" height="416" rx="20" fill="url(#core)" stroke="#3d5a8a" stroke-width="1.5"/>
-  <rect x="342" y="134" width="496" height="56" rx="12" fill="#0a1328" stroke="#2c4a76"/>
-  <text x="590" y="158" text-anchor="middle" class="mono" fill="#67e8f9">toolbelt.py</text>
-  <text x="590" y="177" text-anchor="middle" class="line">single-file host toolkit · pure-Python core with optional accelerators</text>
-
-  <rect x="342" y="206" width="238" height="86" rx="12" fill="#0d1930" stroke="#2f4a75"/>
-  <text x="461" y="230" text-anchor="middle" class="cardtitle">PE analysis</text>
-  <text x="461" y="251" text-anchor="middle" class="line">rva · disasm · strings</text>
-  <text x="461" y="268" text-anchor="middle" class="line">entropy · sigscan · profile</text>
-
-  <rect x="600" y="206" width="238" height="86" rx="12" fill="#0d1930" stroke="#2f4a75"/>
-  <text x="719" y="230" text-anchor="middle" class="cardtitle">Byte search</text>
-  <text x="719" y="251" text-anchor="middle" class="line">hex · wildcard · LFH slots</text>
-  <text x="719" y="268" text-anchor="middle" class="line">ASCII · UTF-16 · context</text>
-
-  <rect x="342" y="304" width="238" height="86" rx="12" fill="#0d1930" stroke="#2f4a75"/>
-  <text x="461" y="328" text-anchor="middle" class="cardtitle">Crash dump analysis</text>
-  <text x="461" y="349" text-anchor="middle" class="line">exception classification</text>
-  <text x="461" y="366" text-anchor="middle" class="line">stack unwind · address refs</text>
-
-  <rect x="600" y="304" width="238" height="86" rx="12" fill="#0d1930" stroke="#2f4a75"/>
-  <text x="719" y="328" text-anchor="middle" class="cardtitle">Packet capture</text>
-  <text x="719" y="349" text-anchor="middle" class="line">fast UDP parser · flows</text>
-  <text x="719" y="366" text-anchor="middle" class="line">payload stats · scapy fallback</text>
-
-  <rect x="342" y="402" width="496" height="110" rx="12" fill="#0d1930" stroke="#2f4a75"/>
-  <text x="590" y="428" text-anchor="middle" class="cardtitle">Reporting</text>
-  <text x="590" y="451" text-anchor="middle" class="line">console summary · structured JSON · CSV output</text>
-  <text x="590" y="469" text-anchor="middle" class="line">deterministic command output</text>
-  <text x="590" y="487" text-anchor="middle" class="accentline">selftest · list-tools</text>
-
-  <!-- companion -->
-  <rect x="880" y="126" width="280" height="82" rx="12" fill="url(#card)" stroke="#4c3a76"/>
-  <text x="1020" y="151" text-anchor="middle" class="cardtitle">win_dbg.py</text>
-  <text x="1020" y="171" text-anchor="middle" class="line">ctypes user-mode debugger</text>
-  <text x="1020" y="188" text-anchor="middle" class="line">SW / HW breakpoints</text>
-
-  <rect x="880" y="222" width="280" height="82" rx="12" fill="url(#card)" stroke="#4c3a76"/>
-  <text x="1020" y="247" text-anchor="middle" class="cardtitle">kernel_dbg.py</text>
-  <text x="1020" y="267" text-anchor="middle" class="line">cdb / kd / windbg frontend</text>
-  <text x="1020" y="284" text-anchor="middle" class="line">dumps · KDNET · scripted</text>
-
-  <rect x="880" y="318" width="280" height="82" rx="12" fill="url(#card)" stroke="#4c3a76"/>
-  <text x="1020" y="343" text-anchor="middle" class="cardtitle">frida_hook.py</text>
-  <text x="1020" y="363" text-anchor="middle" class="line">RVA entry hooks · heap trace</text>
-  <text x="1020" y="380" text-anchor="middle" class="line">page watch · spawn / attach</text>
-
-  <rect x="880" y="414" width="280" height="82" rx="12" fill="url(#card)" stroke="#4c3a76"/>
-  <text x="1020" y="439" text-anchor="middle" class="cardtitle">tests &amp; selftest</text>
-  <text x="1020" y="459" text-anchor="middle" class="line">command regression tests</text>
-  <text x="1020" y="476" text-anchor="middle" class="line">profile / hash validation</text>
-
-  <!-- outputs -->
-  <text x="150" y="554" text-anchor="middle" class="colhead" fill="#86efac">OUTPUTS</text>
-  <rect x="40" y="570" width="220" height="70" rx="12" fill="#0c1d1a" stroke="#245c4b"/>
-  <text x="150" y="598" text-anchor="middle" class="cardtitle2" fill="#86efac">Console / JSON / CSV</text>
-  <text x="150" y="618" text-anchor="middle" class="line">review · automate · share</text>
-
-  <rect x="320" y="570" width="540" height="70" rx="12" fill="#0c1629" stroke="#2c4a76"/>
-  <text x="590" y="598" text-anchor="middle" class="line">optional dependencies: pefile · capstone · minidump · scapy · frida</text>
-  <text x="590" y="618" text-anchor="middle" class="accentline">core flows run on the Python standard library</text>
-
-  <rect x="880" y="570" width="280" height="70" rx="12" fill="#0c1d1a" stroke="#245c4b"/>
-  <text x="1020" y="598" text-anchor="middle" class="cardtitle2" fill="#86efac">Authorized lab use</text>
-  <text x="1020" y="618" text-anchor="middle" class="line">validate without instrumentation</text>
-
-  <g stroke="#566b8f" stroke-width="2" fill="none">
-    <path d="M260 167 C292 167 292 230 320 249"/>
-    <path d="M260 263 C292 263 292 290 320 305"/>
-    <path d="M260 359 C292 359 292 345 320 347"/>
-    <path d="M260 455 C292 455 292 400 320 395"/>
+  <!-- registration marks -->
+  <g class="hair">
+    <path d="M16 16 h14 M16 16 v14 M1184 16 h-14 M1184 16 v14 M16 684 h14 M16 684 v-14 M1184 684 h-14 M1184 684 v-14"/>
   </g>
-  <g stroke="#566b8f" stroke-width="2" stroke-dasharray="4 5" fill="none">
-    <path d="M1020 208 V222"/>
-    <path d="M1020 304 V318"/>
-    <path d="M1020 400 V414"/>
+
+  <!-- masthead -->
+  <text x="48" y="42" class="mast">PLATE 5 &#8212; TOOL BELT MAP</text>
+  <text x="1152" y="42" text-anchor="end" class="mast">TOOL BELT &#183; REV 2.0.2</text>
+  <line x1="48" y1="58" x2="1152" y2="58" class="rule"/>
+  <line x1="48" y1="62" x2="1152" y2="62" class="rule"/>
+
+  <!-- headings -->
+  <rect x="48" y="76" width="10" height="10" class="rust"/>
+  <text x="66" y="86" class="title">ARCHITECTURE</text>
+  <text x="1152" y="85" text-anchor="end" class="sub">inputs  &#8594;  toolbelt.py  &#8594;  companion tools  &#8594;  outputs</text>
+
+  <!-- column headers -->
+  <text x="150" y="122" text-anchor="middle" class="colhead" fill="#1f5f8b">INPUTS</text>
+  <text x="590" y="122" text-anchor="middle" class="colhead" fill="#14181f">CORE TOOLKIT</text>
+  <text x="1020" y="122" text-anchor="middle" class="colhead" fill="#14181f">COMPANION TOOLS</text>
+
+  <!-- INPUTS (center 150) -->
+  <rect x="40" y="136" width="220" height="80" class="box"/>
+  <text x="150" y="162" text-anchor="middle" class="boxtitle">PE / DLL / SYS</text>
+  <text x="150" y="182" text-anchor="middle" class="line">headers &#183; imports &#183; RVAs</text>
+  <text x="150" y="198" text-anchor="middle" class="line">sections &#183; functions</text>
+
+  <rect x="40" y="228" width="220" height="80" class="box"/>
+  <text x="150" y="254" text-anchor="middle" class="boxtitle">Minidump / HDMP</text>
+  <text x="150" y="274" text-anchor="middle" class="line">exception &#183; context</text>
+  <text x="150" y="290" text-anchor="middle" class="line">threads &#183; .pdata unwind</text>
+
+  <rect x="40" y="320" width="220" height="80" class="box"/>
+  <text x="150" y="346" text-anchor="middle" class="boxtitle">Packet Capture</text>
+  <text x="150" y="366" text-anchor="middle" class="line">classic pcap &#183; pcapng*</text>
+  <text x="150" y="382" text-anchor="middle" class="line">Ethernet / raw / SLL / VLAN</text>
+
+  <rect x="40" y="412" width="220" height="80" class="box"/>
+  <text x="150" y="438" text-anchor="middle" class="boxtitle">Logs / Observations</text>
+  <text x="150" y="458" text-anchor="middle" class="line">JSONL &#183; regex rules</text>
+  <text x="150" y="474" text-anchor="middle" class="line">SQLite heap notes</text>
+
+  <!-- CORE (center 590) -->
+  <rect x="320" y="136" width="540" height="394" class="panel"/>
+  <rect x="342" y="150" width="496" height="54" class="box"/>
+  <text x="590" y="173" text-anchor="middle" class="mono">toolbelt.py</text>
+  <text x="590" y="192" text-anchor="middle" class="line">single-file host toolkit &#183; pure-Python core &#183; optional accelerators</text>
+
+  <rect x="342" y="220" width="238" height="84" class="box"/>
+  <text x="461" y="244" text-anchor="middle" class="boxtitle">PE analysis</text>
+  <text x="461" y="264" text-anchor="middle" class="line">rva &#183; disasm &#183; strings</text>
+  <text x="461" y="280" text-anchor="middle" class="line">entropy &#183; sigscan &#183; profile</text>
+
+  <rect x="600" y="220" width="238" height="84" class="box"/>
+  <text x="719" y="244" text-anchor="middle" class="boxtitle">Byte search</text>
+  <text x="719" y="264" text-anchor="middle" class="line">hex &#183; wildcard &#183; ASCII</text>
+  <text x="719" y="280" text-anchor="middle" class="line">UTF-16 &#183; context window</text>
+
+  <rect x="342" y="316" width="238" height="84" class="box"/>
+  <text x="461" y="340" text-anchor="middle" class="boxtitle">Crash dump analysis</text>
+  <text x="461" y="360" text-anchor="middle" class="line">exception classification</text>
+  <text x="461" y="376" text-anchor="middle" class="line">stack unwind &#183; address refs</text>
+
+  <rect x="600" y="316" width="238" height="84" class="box"/>
+  <text x="719" y="340" text-anchor="middle" class="boxtitle">Packet capture</text>
+  <text x="719" y="360" text-anchor="middle" class="line">stdlib UDP parser</text>
+  <text x="719" y="376" text-anchor="middle" class="line">flows &#183; payload stats</text>
+
+  <rect x="342" y="412" width="496" height="44" class="box"/>
+  <text x="590" y="430" text-anchor="middle" class="boxtitle-sm">Memory / LFH tools</text>
+  <text x="590" y="447" text-anchor="middle" class="line">memdiag lifecycle analyzer &#183; lfh slot-state model &#183; list-tools &#183; selftest</text>
+
+  <rect x="342" y="466" width="496" height="48" class="box"/>
+  <text x="590" y="485" text-anchor="middle" class="boxtitle-sm">Reporting</text>
+  <text x="590" y="502" text-anchor="middle" class="line">console summary &#183; JSON &#183; CSV &#183; deterministic exit codes</text>
+
+  <!-- COMPANION (center 1020) -->
+  <rect x="880" y="136" width="280" height="80" class="box"/>
+  <text x="1020" y="162" text-anchor="middle" class="boxtitle">win_dbg.py</text>
+  <text x="1020" y="182" text-anchor="middle" class="line">ctypes user-mode debugger</text>
+  <text x="1020" y="198" text-anchor="middle" class="line">SW / HW breakpoints</text>
+
+  <rect x="880" y="228" width="280" height="80" class="box"/>
+  <text x="1020" y="254" text-anchor="middle" class="boxtitle">kernel_dbg.py</text>
+  <text x="1020" y="274" text-anchor="middle" class="line">cdb / kd / windbg frontend</text>
+  <text x="1020" y="290" text-anchor="middle" class="line">dumps &#183; KDNET &#183; scripted</text>
+
+  <rect x="880" y="320" width="280" height="80" class="box"/>
+  <text x="1020" y="346" text-anchor="middle" class="boxtitle">frida_hook.py</text>
+  <text x="1020" y="366" text-anchor="middle" class="line">RVA hooks &#183; heap trace</text>
+  <text x="1020" y="382" text-anchor="middle" class="line">page watch &#183; spawn / attach</text>
+
+  <rect x="880" y="412" width="280" height="80" class="box"/>
+  <text x="1020" y="438" text-anchor="middle" class="boxtitle">heapscope.py</text>
+  <text x="1020" y="458" text-anchor="middle" class="line">SQLite observation tracker</text>
+  <text x="1020" y="474" text-anchor="middle" class="line">record &#183; list &#183; summary &#183; export</text>
+
+  <!-- OUTPUTS row -->
+  <rect x="40" y="566" width="220" height="72" class="box"/>
+  <text x="150" y="594" text-anchor="middle" class="boxtitle-sm" fill="#1f5f8b">Console / JSON / CSV</text>
+  <text x="150" y="614" text-anchor="middle" class="line">review &#183; automate &#183; share</text>
+
+  <rect x="320" y="566" width="540" height="72" class="box"/>
+  <text x="590" y="592" text-anchor="middle" class="line">optional dependencies: pefile &#183; capstone &#183; minidump &#183; scapy &#183; frida</text>
+  <text x="590" y="612" text-anchor="middle" class="rustline">core flows run on the Python standard library</text>
+
+  <rect x="880" y="566" width="280" height="72" class="box"/>
+  <text x="1020" y="594" text-anchor="middle" class="boxtitle-sm" fill="#3f6b3a">Authorized lab use</text>
+  <text x="1020" y="614" text-anchor="middle" class="line">validate without instrumentation</text>
+
+  <!-- connectors (plain lines, arrowheads as small chevrons) -->
+  <g class="hair" fill="none" stroke="#3e4652">
+    <path d="M260 176 H292 V248 H320"/>
+    <path d="M260 268 H300 V340 H320"/>
+    <path d="M260 360 H296 V330 H320"/>
+    <path d="M260 452 H288 V420 H320"/>
   </g>
+  <g fill="none" stroke="#3e4652" stroke-width="1">
+    <path d="M314 244 l6 4 l-6 4"/>
+    <path d="M314 336 l6 4 l-6 4"/>
+    <path d="M314 326 l6 4 l-6 4"/>
+    <path d="M314 416 l6 4 l-6 4"/>
+  </g>
+  <g class="hair" stroke-dasharray="3 4" fill="none">
+    <path d="M1020 216 V228"/>
+    <path d="M1020 308 V320"/>
+    <path d="M1020 400 V412"/>
+  </g>
+
+  <!-- footer -->
+  <rect x="0" y="658" width="1200" height="42" fill="#14181f"/>
+  <text x="48" y="684" class="mast" fill="#f3efe3">AUTHORIZED LAB USE ONLY &#183; VERIFY FINDINGS WITHOUT INSTRUMENTATION</text>
+  <text x="1152" y="684" text-anchor="end" class="mast" fill="#f3efe3">N&#176; 002 / 2026</text>
 </svg>
