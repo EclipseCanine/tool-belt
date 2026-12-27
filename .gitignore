@@ -1,0 +1,19 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Extracted Windows binaries (not redistributed; provide your own)
+binaries/*.dll
+binaries/*.sys
+binaries/*.exe
+!binaries/.gitkeep
+
+# Test / analysis output
+*.json
+!profiles.json
+*.csv
+*.log
+*.dmp
+*.pcap
+*.pcapng
