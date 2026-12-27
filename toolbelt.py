@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 
-toolbelt.py - Tool Belt v2.0.0 (Windows binary, capture and memory analysis)
+toolbelt.py - Tool Belt v2.0.1 (Windows binary, capture and memory analysis)
 
 Host-side toolkit for general Windows binary, crash-dump, packet-capture and
 memory-lifecycle analysis. Works with arbitrary PE targets, minidumps, packet
@@ -27,6 +27,7 @@ Subcommands:
   file-hash <files...>         SHA-256/SHA-1/MD5 + file type detection
   entropy <file>               overall and per-PE-section Shannon entropy
   make-profile <pe>            generate/update profiles.json from a PE
+  lfh [options]                LFH slot-state model (allocate/free/bitmap)
   list-tools                   catalog of every tool
 
 Profiles are in profiles.json next to this script.
@@ -34,7 +35,7 @@ Profiles are in profiles.json next to this script.
 import argparse, json, os, re, struct, sys, csv, datetime
 from pathlib import Path
 
-TOOLKIT_VERSION = "2.0.0"
+TOOLKIT_VERSION = "2.0.1"
 TOOLKIT_NAME = "Tool Belt"
 
 HERE = Path(__file__).resolve().parent
@@ -2838,6 +2839,199 @@ def cmd_make_profile(args):
     return 0
 
 
+# ---------------------------------------------------------------------------
+# LFH slot-state model
+# ---------------------------------------------------------------------------
+from dataclasses import dataclass as _lfh_dataclass, field as _lfh_field
+from typing import List as _LfhList, Optional as _LfhOptional
+
+@_lfh_dataclass
+class HeapSlot:
+    index: int
+    allocated: bool = False
+    label: _LfhOptional[str] = None
+
+@_lfh_dataclass
+class LFHModel:
+    slot_count: int = 32
+    slots: _LfhList[HeapSlot] = _lfh_field(default_factory=list)
+
+    def __post_init__(self):
+        if (not isinstance(self.slot_count, int)
+                or isinstance(self.slot_count, bool)
+                or self.slot_count < 0):
+            raise ValueError("slot_count must be a non-negative integer")
+        if not self.slots:
+            self.slots = [HeapSlot(i) for i in range(self.slot_count)]
+            return
+        if not isinstance(self.slots, list):
+            raise TypeError("slots must be a list of HeapSlot objects")
+        if len(self.slots) != self.slot_count:
+            raise ValueError(
+                f"slots length {len(self.slots)} does not match slot_count {self.slot_count}")
+        for position, slot in enumerate(self.slots):
+            if not isinstance(slot, HeapSlot):
+                raise TypeError(f"slot {position} is not a HeapSlot")
+            if slot.index != position:
+                raise ValueError(
+                    f"slot at position {position} has mismatched index {slot.index}")
+            if not isinstance(slot.allocated, bool):
+                raise TypeError(f"slot {position} allocated flag is not bool")
+            if slot.label is not None and not isinstance(slot.label, str):
+                raise TypeError(f"slot {position} label must be a string or None")
+
+    def _check_index(self, index):
+        if not isinstance(index, int) or isinstance(index, bool):
+            raise TypeError("index must be an integer")
+        if not 0 <= index < len(self.slots):
+            raise IndexError(f"slot index {index} out of range 0..{len(self.slots) - 1}")
+
+    def allocate(self, index, label="unknown"):
+        self._check_index(index)
+        slot = self.slots[index]
+        if slot.allocated:
+            raise ValueError(f"Slot {index} already occupied")
+        if label is not None and not isinstance(label, str):
+            label = str(label)
+        slot.allocated = True
+        slot.label = label
+        return slot
+
+    def free(self, index):
+        self._check_index(index)
+        slot = self.slots[index]
+        if not slot.allocated:
+            raise ValueError(f"Slot {index} already free")
+        old_label = slot.label
+        slot.allocated = False
+        slot.label = None
+        return old_label
+
+    def allocate_first_free(self, label="unknown"):
+        for slot in self.slots:
+            if not slot.allocated:
+                return self.allocate(slot.index, label)
+        return None
+
+    def bitmap(self):
+        return [1 if slot.allocated else 0 for slot in self.slots]
+
+    def bitmap_hex(self):
+        value = 0
+        for slot in self.slots:
+            if slot.allocated:
+                value |= 1 << slot.index
+        width = max(1, (self.slot_count + 3) // 4)
+        return f"0x{value:0{width}X}"
+
+    def reset(self):
+        for slot in self.slots:
+            slot.allocated = False
+            slot.label = None
+
+    def to_dict(self):
+        return {
+            "slot_count": self.slot_count,
+            "bitmap": self.bitmap(),
+            "bitmap_hex": self.bitmap_hex(),
+            "slots": [
+                {"index": slot.index, "allocated": slot.allocated, "label": slot.label}
+                for slot in self.slots
+            ],
+        }
+
+    def display(self):
+        print("\nLFH SLOT STATE")
+        print("-" * 45)
+        for slot in self.slots:
+            state = "USED" if slot.allocated else "FREE"
+            label = "-" if slot.label is None else slot.label
+            print(f"Slot {slot.index:03d} | {state:4s} | {label}")
+        print("\nBitmap:", self.bitmap())
+        print("Hex:   ", self.bitmap_hex())
+
+
+def lfh_self_test(verbose=True):
+    heap = LFHModel(slot_count=32)
+    heap.allocate(0, "Object A")
+    heap.allocate(3, "Object B")
+    heap.allocate(7, "Object C")
+    heap.allocate(12, "Status buffer")
+    heap.free(3)
+    expected = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    assert heap.bitmap() == expected
+    assert heap.bitmap_hex() == "0x00001081"
+    for bad in (-1, 32, 100):
+        try:
+            heap.allocate(bad)
+        except IndexError:
+            pass
+        else:
+            raise AssertionError(f"allocate({bad}) should raise IndexError")
+    try:
+        heap.allocate(True)
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("allocate(True) should raise TypeError")
+    try:
+        heap.allocate(0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("double allocate should raise ValueError")
+    try:
+        heap.free(1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("free on unallocated slot should raise ValueError")
+    assert len(heap.slots) == 32
+    if verbose:
+        print("LFH self-test: PASS")
+    return True
+
+
+def _parse_alloc_spec(spec):
+    if ":" in spec:
+        idx_s, label = spec.split(":", 1)
+    else:
+        idx_s, label = spec, "unknown"
+    return int(idx_s, 0), label
+
+
+def cmd_lfh(args):
+    if args.test:
+        lfh_self_test(verbose=not args.quiet)
+        return 0
+    if args.demo:
+        heap = LFHModel(slot_count=args.slots)
+        heap.allocate(0, "Object A")
+        heap.allocate(3, "Object B")
+        heap.allocate(7, "Object C")
+        heap.allocate(12, "Status buffer")
+        heap.free(3)
+    else:
+        heap = LFHModel(slot_count=args.slots)
+        for spec in args.alloc or []:
+            try:
+                idx, label = _parse_alloc_spec(spec)
+                heap.allocate(idx, label)
+            except (ValueError, TypeError, IndexError) as exc:
+                sys.exit(f"lfh allocate {spec!r}: {exc}")
+        for spec in args.free or []:
+            try:
+                heap.free(int(spec, 0))
+            except (ValueError, TypeError, IndexError) as exc:
+                sys.exit(f"lfh free {spec!r}: {exc}")
+    if args.json:
+        print(json.dumps(heap.to_dict(), indent=2))
+    else:
+        heap.display()
+    return 0
+
+
 TOOL_CATALOG = [
     ("profiles", "Lists every build profile stored in profiles.json, showing profile labels, modules, binary paths, RVA counts, hash availability and notes, so researchers confirm the correct target build and available offsets before analysis starts."),
     ("check-bin", "Computes a PE file's SHA-256 hash and matches it against every configured profile, printing the matching profile name, module and known RVA map, or clearly reporting no exact match for newly extracted or rebuilt binaries."),
@@ -2854,6 +3048,7 @@ TOOL_CATALOG = [
     ("file-hash", "Computes SHA-256, SHA-1 and MD5 hashes together with file size and magic-based file-type detection for one or more files, optionally emitting clean JSON output for automation and reliable hash comparison checks."),
     ("entropy", "Calculates overall and per-PE-section Shannon entropy, flags high-entropy packed or encrypted sections, reports overlay bytes, and supports JSON output plus threshold-based exit status for scripted malware and packer triage."),
     ("make-profile", "Generates or updates a profiles.json build entry from an extracted PE file, automatically populating module key, SHA-256 hash, optional binaries copy and descriptive notes for repeatable multi-build analysis workflows."),
+    ("lfh", "Models a fixed-size LFH-style slot table with allocation and free operations, validation of indices and labels, list and hex bitmaps, reset, JSON export and a built-in self-test for quick heap-state checks."),
     ("memdiag", "Universal Memory Diagnostics engine: parses JSONL events or custom regex rules, tracking allocations, pointer slots, frees, stale references, dangling pointers, leaks, markers and exceptions into console, JSON and CSV reports."),
     ("selftest", "Verifies profiles.json and referenced binaries exist, recomputes SHA-256 hashes for configured files, reports toolkit version and binary directory state, then returns clear pass or fail for quick validation of the local environment."),
     ("list-tools", "Prints this complete catalog of toolkit commands and companion scripts with each short description and word count, helping users quickly discover available capabilities without opening the README file by hand."),
@@ -2897,6 +3092,15 @@ def main():
     p = sub.add_parser('dump-view'); p.add_argument('dump'); p.add_argument('va'); p.add_argument('--size', type=int, default=0x100); p.set_defaults(func=cmd_dump_view)
     p = sub.add_parser('sigscan'); p.add_argument('pe'); p.add_argument('pattern'); p.add_argument('--limit', type=int, default=50); p.set_defaults(func=cmd_sigscan)
     p = sub.add_parser('find-marker'); p.add_argument('file'); p.add_argument('--marker', default='0xdeadbeef'); p.add_argument('--limit', type=int, default=100); p.add_argument('--raw', action='store_true'); p.set_defaults(func=cmd_find_marker)
+    p = sub.add_parser('lfh', help='LFH slot-state model: allocate/free slots, show list/hex bitmap, self-test')
+    p.add_argument('--slots', type=int, default=32, help='slot count (default 32)')
+    p.add_argument('--alloc', action='append', metavar='INDEX[:LABEL]', help='allocate a slot (repeatable)')
+    p.add_argument('--free', action='append', metavar='INDEX', help='free a slot (repeatable)')
+    p.add_argument('--json', action='store_true', help='emit JSON state')
+    p.add_argument('--demo', action='store_true', help='run built-in demo sequence')
+    p.add_argument('--test', action='store_true', help='run LFH self-test')
+    p.add_argument('--quiet', action='store_true', help='suppress self-test output')
+    p.set_defaults(func=cmd_lfh)
     p = sub.add_parser('memdiag', aliases=['umd', 'lifecycle', 'hlife', 'h-analyse'], help='Universal Memory Diagnostics v2.2 (lifecycle/pointer analyzer)')
     add_memdiag_args(p); p.set_defaults(func=cmd_memdiag)
     p = sub.add_parser('selftest'); p.set_defaults(func=cmd_selftest)

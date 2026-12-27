@@ -27,7 +27,7 @@ Notes:
 """
 import argparse, json, os, sys, time, threading, pathlib
 
-TOOLKIT_VERSION = "2.0.0"
+TOOLKIT_VERSION = "2.0.1"
 
 try:
     import frida

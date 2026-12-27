@@ -27,7 +27,7 @@ Offline dump example:
 import argparse, os, subprocess, sys, shutil, textwrap, tempfile
 from pathlib import Path
 
-TOOLKIT_VERSION = "2.0.0"
+TOOLKIT_VERSION = "2.0.1"
 
 HERE = Path(__file__).resolve().parent
 def default_debugger_dirs():

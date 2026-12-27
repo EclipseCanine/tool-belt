@@ -40,7 +40,7 @@
 
   <circle cx="42" cy="38" r="5" fill="#22d3ee" filter="url(#glow)"/>
   <text x="60" y="45" class="title">Tool Belt</text>
-  <text x="180" y="44" class="sub">v2.0.0 · Windows binary, crash-dump and packet-capture analysis</text>
+  <text x="180" y="44" class="sub">v2.0.1 · Windows binary, crash-dump and packet-capture analysis</text>
   <rect x="1000" y="24" width="160" height="28" rx="14" fill="#0f1a30" stroke="#263a5c"/>
   <text x="1080" y="42" text-anchor="middle" class="sub" fill="#67e8f9">LOCAL · AUTHORIZED LAB</text>
 
@@ -82,7 +82,7 @@
 
   <rect x="600" y="206" width="238" height="86" rx="12" fill="#0d1930" stroke="#2f4a75"/>
   <text x="719" y="230" text-anchor="middle" class="cardtitle">Byte search</text>
-  <text x="719" y="251" text-anchor="middle" class="line">hex · wildcard patterns</text>
+  <text x="719" y="251" text-anchor="middle" class="line">hex · wildcard · LFH slots</text>
   <text x="719" y="268" text-anchor="middle" class="line">ASCII · UTF-16 · context</text>
 
   <rect x="342" y="304" width="238" height="86" rx="12" fill="#0d1930" stroke="#2f4a75"/>

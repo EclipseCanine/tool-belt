@@ -4,12 +4,12 @@
 
 <img src="assets/icon.png" width="96" alt="Tool Belt icon">
 
-**Version 2.0.0** · Windows binary, crash-dump and packet-capture analysis toolkit
+**Version 2.0.1** · Windows binary, crash-dump and packet-capture analysis toolkit
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-0078D4?logo=windows&logoColor=white)](#requirements)
 [![Tests](https://img.shields.io/badge/Tests-11%20passing-2ea44f)](#testing)
-[![Version](https://img.shields.io/badge/Version-2.0.0-blue)](#)
+[![Version](https://img.shields.io/badge/Version-2.0.1-blue)](#)
 
 A fast, self-contained host-side toolkit for Windows binary, crash-dump and packet-capture analysis.
 Point it at any PE file, minidump or packet capture.
@@ -98,6 +98,7 @@ Place extracted binaries you are authorized to analyze in `binaries/` and descri
 | `file-hash <files...>` | SHA-256 / SHA-1 / MD5 + magic file-type detection (`--json`) |
 | `entropy <file>` | Overall and per-PE-section Shannon entropy (`--json`, `--fail-high`) |
 | `make-profile <pe> --name <n>` | Generate/update a `profiles.json` entry (`--update`, `--copy`, `--module`) |
+| `lfh [--slots N] [--alloc I[:LABEL]] [--free I] [--demo] [--test] [--json]` | LFH slot-state model: allocate/free slots, list/hex bitmap, validation and self-test |
 
 ### Utilities
 | Command | Description |

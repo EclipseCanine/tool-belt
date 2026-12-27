@@ -160,6 +160,29 @@ class ToolkitTests(unittest.TestCase):
         r = run(["disasm", str(self.PE), "0", "--count", "2"])
         self.assertEqual(r.returncode, 0, r.stderr)
 
+
+    def test_lfh_model(self):
+        h = T.LFHModel(slot_count=32)
+        h.allocate(0, "A")
+        h.allocate(3, "B")
+        h.free(3)
+        self.assertEqual(h.bitmap_hex(), "0x00000001")
+        with self.assertRaises(IndexError):
+            h.allocate(-1)
+        with self.assertRaises(TypeError):
+            h.allocate(True)
+        with self.assertRaises(ValueError):
+            h.allocate(0)
+        with self.assertRaises(ValueError):
+            h.free(3)
+        r = run(["lfh", "--test", "--quiet"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = run(["lfh", "--slots", "8", "--alloc", "2:X", "--free", "2", "--json"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        data = json.loads(r.stdout)
+        self.assertEqual(data["slot_count"], 8)
+        self.assertEqual(data["bitmap_hex"], "0x00")
+
     def test_companion_files_compile_and_cli(self):
         for f in ("win_dbg.py", "kernel_dbg.py", "frida_hook.py", "toolbelt.py"):
             r = subprocess.run([sys.executable, "-m", "py_compile", str(HERE / f)],
@@ -172,7 +195,7 @@ class ToolkitTests(unittest.TestCase):
         r = subprocess.run([sys.executable, str(HERE / "kernel_dbg.py"), "--version"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
-        self.assertIn("2.0.0", r.stdout)
+        self.assertIn("2.0.1", r.stdout)
 
 
 if __name__ == "__main__":

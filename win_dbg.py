@@ -27,7 +27,7 @@ This is a debugging aid for local authorized VMs only. Validate findings without
 import argparse, ctypes, json, os, struct, sys, time, threading
 from ctypes import wintypes
 
-TOOLKIT_VERSION = "2.0.0"
+TOOLKIT_VERSION = "2.0.1"
 
 if os.name != 'nt':
     sys.stderr.write("win_dbg.py must be run on Windows (guest VM)\n")
